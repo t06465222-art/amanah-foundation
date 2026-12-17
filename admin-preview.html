@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#f8f6ef">
+    <link rel="icon" href="data:,">
     <title>Admin preview — Amanah</title>
     <link rel="stylesheet" href="styles.css">
     <style>
@@ -28,12 +29,30 @@
       .admin-panel label { display: block; margin: 16px 0 7px; color: #627067; font-size: 10px; font-weight: 700; }
       .admin-panel input, .admin-panel select { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 3px; background: #f7f6f1; padding: 0 10px; color: #879087; font-size: 11px; }
       .admin-panel button { width: 100%; margin-top: 15px; opacity: .55; cursor: not-allowed; }
+      .gateway-section { margin-top: 18px; }
+      .gateway-heading { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-bottom: 14px; }
+      .gateway-heading h2 { margin: 0 0 5px; font: 600 18px var(--display); }
+      .gateway-heading p { max-width: 520px; margin: 0; color: var(--muted); font-size: 11px; }
+      .preview-badge, .gateway-status { display: inline-flex; align-items: center; border-radius: 20px; padding: 5px 9px; background: #f1f0e8; color: #788076; font-size: 9px; font-weight: 700; white-space: nowrap; }
+      .gateway-list { display: grid; gap: 10px; }
+      .gateway-card { display: grid; grid-template-columns: minmax(140px, .7fr) 1.3fr; gap: 12px 20px; align-items: center; padding: 17px 19px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+      .gateway-name { font: 600 13px var(--display); }
+      .gateway-name small { display: block; margin-top: 4px; color: #828b82; font: 10px var(--sans); }
+      .gateway-fields { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+      .gateway-fields input { min-width: 0; height: 38px; border: 1px solid var(--line); border-radius: 3px; background: #f7f6f1; padding: 0 10px; color: #879087; font-size: 10px; }
+      .gateway-fields button { margin: 0; padding: 0 12px; min-height: 38px; opacity: .55; }
+      .gateway-details { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; color: #7d877e; font-size: 10px; }
+      .gateway-warning { margin: 14px 0 0; color: #7a7467; font-size: 10px; line-height: 1.7; }
       .admin-footnote { margin-top: 24px; color: #858d84; font-size: 10px; line-height: 1.7; }
       @media (max-width: 640px) {
         .admin-wrap { padding: 30px 18px; }
         .admin-title { font-size: 31px; }
         .admin-metrics, .admin-panels { grid-template-columns: 1fr; }
         .admin-metric { padding: 15px; }
+        .gateway-heading { flex-direction: column; }
+        .gateway-card { grid-template-columns: 1fr; padding: 15px; }
+        .gateway-details { flex-direction: column; }
+        .gateway-fields { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -67,6 +86,42 @@
           <input id="payout-amount" type="number" placeholder="Unavailable in preview" disabled>
           <button type="button" class="button button-dark" disabled>Transfers are not enabled</button>
         </form>
+      </section>
+      <section class="gateway-section" aria-labelledby="gateway-title">
+        <div class="gateway-heading">
+          <div>
+            <h2 id="gateway-title">Payment gateways &amp; currencies</h2>
+            <p>Prepare provider-issued hosted checkout links for international donors. Add a provider only after the charity has an approved merchant account.</p>
+          </div>
+          <span class="preview-badge">SETUP PREVIEW</span>
+        </div>
+        <div class="gateway-list">
+          <article class="gateway-card">
+            <div class="gateway-name">Stripe Payment Links<small>International cards · eligibility varies by country</small></div>
+            <div class="gateway-fields">
+              <input aria-label="Stripe hosted checkout URL preview" type="url" placeholder="Provider link — unavailable" disabled>
+              <button type="button" class="button button-dark" disabled>Add link</button>
+            </div>
+            <div class="gateway-details"><span class="gateway-status">Not connected</span><span>Currency options depend on the verified Stripe account.</span></div>
+          </article>
+          <article class="gateway-card">
+            <div class="gateway-name">PayPal checkout<small>International donors · account and country restrictions apply</small></div>
+            <div class="gateway-fields">
+              <input aria-label="PayPal checkout URL preview" type="url" placeholder="Provider link — unavailable" disabled>
+              <button type="button" class="button button-dark" disabled>Add link</button>
+            </div>
+            <div class="gateway-details"><span class="gateway-status">Not connected</span><span>Only use a charity-owned, provider-approved donation link.</span></div>
+          </article>
+          <article class="gateway-card">
+            <div class="gateway-name">Other hosted checkout<small>Provider-approved payment or donation URL</small></div>
+            <div class="gateway-fields">
+              <input aria-label="Other hosted checkout URL preview" type="url" placeholder="HTTPS provider link — unavailable" disabled>
+              <button type="button" class="button button-dark" disabled>Add link</button>
+            </div>
+            <div class="gateway-details"><span class="gateway-status">Not connected</span><span>Currency support must be confirmed with the provider.</span></div>
+          </article>
+        </div>
+        <p class="gateway-warning">Links and settings cannot be saved from this static preview. A live dashboard must require authenticated admin access, validate HTTPS provider domains, store configuration server-side, record audit history, and never accept raw card data or secret API keys in the browser.</p>
       </section>
       <p class="admin-footnote">For real fund custody, use verified organisation-owned accounts, role-based access, maker-checker approvals, immutable audit records, transaction limits, and provider-confirmed payouts. A browser-only dashboard cannot safely authorise or execute transfers.</p>
     </main>

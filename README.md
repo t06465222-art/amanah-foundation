@@ -16,7 +16,7 @@ Then visit `http://localhost:8000`.
 
 The checkout displays a charity donation IBAN supplied and authorised by the project owner. Donors can copy it and follow manual bank/Easypaisa transfer instructions. This is **not** an integrated payment gateway: the site cannot initiate or verify transfers, receive payment notifications, issue receipts, or reconcile donations. It does not collect donor details or hold funds. PKR is the only available donation currency; USD, GBP, and EUR are shown as unavailable until suitable providers and backend processing are configured.
 
-The admin screen is a non-functional design preview, not an access-controlled dashboard. Do not enter credentials there or use it to manage funds. Before adding live payment processing or fund management, the operating organisation needs:
+The admin screen includes a non-functional preview of hosted gateway link and international currency setup for providers such as Stripe and PayPal. It cannot save links or settings and is not an access-controlled dashboard. No international gateway account has been connected. Do not enter credentials there or use it to manage funds. Before adding live payment processing or fund management, the operating organisation needs:
 
 - A compliant backend, database, administrator authentication, role checks, audit logs, backups, and monitoring.
 - A payment provider account approved for the organisation and configured with its supported Pakistan payment methods and currencies. Merchant credentials and webhooks must be set as deployment secrets, never committed to this repository.
