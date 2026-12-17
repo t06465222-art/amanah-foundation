@@ -151,6 +151,8 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
 .donation-card-heading h3 { margin: 0; font: 600 17px var(--display); }
 .currency-badge { padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; color: #5a695e; font-size: 10px; font-weight: 700; }
 .currency-badge span { padding-left: 8px; }
+.currency-picker select { height: 34px; border: 1px solid var(--line); border-radius: 4px; background: white; padding: 0 8px; color: #5a695e; font-size: 10px; font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .amount-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 21px; }
 .amount-button, .custom-amount-label { min-height: 42px; border: 1px solid #e4e5db; border-radius: 4px; background: white; color: #58665c; font-size: 10px; font-weight: 600; }
 .amount-button.is-selected { border-color: var(--green); background: #eef2e8; color: var(--green); }
@@ -178,8 +180,12 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
 .dialog-summary { color: var(--muted); font-size: 12px; }
 .payment-preview { margin: 20px 0 14px; padding: 15px; border: 1px solid var(--line); border-radius: 5px; }
 .payment-preview > span { display: block; margin-bottom: 11px; color: #758076; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
-.payment-methods { display: flex; flex-wrap: wrap; gap: 7px; }
-.payment-methods span { padding: 6px 9px; border-radius: 3px; background: #f1f1e9; color: #68756c; font-size: 10px; }
+.transfer-details { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 10px; padding: 12px; border-radius: 4px; background: #f1f1e9; }
+.transfer-label { grid-column: 1 / -1; color: #758076; font-size: 9px; }
+.transfer-details strong { overflow-wrap: anywhere; color: var(--green); font: 700 13px var(--display); letter-spacing: .3px; }
+.copy-iban { border: 1px solid #d6ddd2; border-radius: 3px; background: white; padding: 7px 9px; color: var(--green); font-size: 9px; font-weight: 700; }
+.transfer-steps { margin: 13px 0 0; padding-left: 18px; color: #68756c; font-size: 10px; line-height: 1.65; }
+.transfer-steps li + li { margin-top: 5px; }
 .dialog-notice { margin-bottom: 19px; padding: 12px; border-left: 2px solid #df9865; background: #fbf3e8; color: #6f685c; font-size: 10px; line-height: 1.65; }
 @media (max-width: 850px) {
   .site-header { height: 72px; padding: 0 26px; }

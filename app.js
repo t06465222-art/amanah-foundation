@@ -4,6 +4,7 @@ const summary = document.querySelector("#dialog-summary");
 const amountButtons = [...document.querySelectorAll(".amount-button")];
 const customAmount = document.querySelector("#custom-amount");
 const causeSelect = document.querySelector("#cause-select");
+const currencySelect = document.querySelector("#donation-currency");
 let selectedAmount = 2500;
 
 function chooseAmount(amount) {
@@ -45,11 +46,21 @@ form.addEventListener("submit", (event) => {
     customAmount.addEventListener("input", () => customAmount.setCustomValidity(""), { once: true });
     return;
   }
-  summary.textContent = `You selected PKR ${new Intl.NumberFormat("en-PK").format(amount)} for ${causeSelect.value.toLowerCase()}.`;
+  const currency = currencySelect.value;
+  summary.textContent = `You selected ${currency} ${new Intl.NumberFormat("en-PK").format(amount)} for ${causeSelect.value.toLowerCase()}.`;
   dialog.showModal();
 });
 
 document.querySelector("#close-preview").addEventListener("click", () => dialog.close());
+document.querySelector("#copy-iban").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  try {
+    await navigator.clipboard.writeText(document.querySelector("#transfer-iban").textContent);
+    button.textContent = "Copied";
+  } catch {
+    button.textContent = "Copy unavailable — select the IBAN";
+  }
+});
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
 
 const menuToggle = document.querySelector(".menu-toggle");

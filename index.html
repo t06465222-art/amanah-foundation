@@ -125,9 +125,9 @@
       </section>
 
       <section class="give-section" id="give">
-        <div class="give-copy"><p class="eyebrow">Your kindness, your choice</p><h2>Give what feels<br><span>right to you.</span></h2><p>Every contribution starts with intention. Select an amount to preview the checkout experience.</p><div class="give-note"><span>✳</span><span>Payments are not live yet. This preview will not charge you or collect payment details.</span></div></div>
+        <div class="give-copy">        <p class="eyebrow">Your kindness, your choice</p><h2>Give what feels<br><span>right to you.</span></h2><p>Choose an amount and follow the transfer instructions. Transfers are manual and are not confirmed by this website.</p><div class="give-note"><span>✳</span><span>Only transfer if your banking app confirms the intended registered charity recipient. Never share your PIN or one-time code.</span></div></div>
         <form class="donation-card" id="donation-form">
-          <div class="donation-card-heading"><div><p class="eyebrow">MAKE A CONTRIBUTION</p><h3>Choose an amount</h3></div><span class="currency-badge">PKR <span aria-hidden="true">⌄</span></span></div>
+          <div class="donation-card-heading"><div><p class="eyebrow">MAKE A CONTRIBUTION</p><h3>Choose an amount</h3></div><label class="currency-picker"><span class="visually-hidden">Donation currency</span><select id="donation-currency" aria-label="Donation currency"><option value="PKR">PKR</option><option value="USD" disabled>USD · gateway unavailable</option><option value="GBP" disabled>GBP · gateway unavailable</option><option value="EUR" disabled>EUR · gateway unavailable</option></select></label></div>
           <div class="amount-options" role="group" aria-label="Donation amount">
             <button type="button" class="amount-button" data-amount="1000">1,000</button>
             <button type="button" class="amount-button is-selected" data-amount="2500" aria-pressed="true">2,500</button>
@@ -142,14 +142,14 @@
             <option>Community wellbeing</option>
           </select>
           <button type="submit" class="button button-dark button-wide">Continue to checkout <span aria-hidden="true">↗</span></button>
-          <p class="secure-note"><span aria-hidden="true">⌑</span> Secure payment options will be enabled after provider setup.</p>
+          <p class="secure-note"><span aria-hidden="true">⌑</span> Manual Easypaisa bank transfer · PKR only</p>
         </form>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-top"><a class="brand brand-footer" href="#"><span class="brand-mark" aria-hidden="true">a</span><span>amanah<span class="brand-period">.</span></span></a><p>Care is how we make a promise real.</p><a class="footer-up" href="#" aria-label="Back to top">↑</a></div>
-      <div class="footer-bottom"><span>© <span id="current-year"></span> Amanah Foundation</span><span>Pakistan · Built on care</span><span>Contact details coming soon</span></div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> Amanah Foundation</span><span>Pakistan · Built on care</span><span>Contact details coming soon</span><a href="admin-preview.html">Admin setup preview</a></div>
     </footer>
 
     <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="dialog-title">
@@ -159,11 +159,20 @@
       <h2 id="dialog-title">Your intention matters.</h2>
       <p class="dialog-summary" id="dialog-summary"></p>
       <div class="payment-preview">
-        <span>Payment methods (not connected)</span>
-        <div class="payment-methods"><span>Bank transfer</span><span>JazzCash</span><span>Easypaisa</span></div>
+        <span>Manual Easypaisa bank transfer · PKR</span>
+        <div class="transfer-details">
+          <span class="transfer-label">Charity donation IBAN</span>
+          <strong id="transfer-iban">PK75TMFB0000000103772691</strong>
+          <button type="button" class="copy-iban" id="copy-iban">Copy IBAN</button>
+        </div>
+        <ol class="transfer-steps">
+          <li>In your banking or Easypaisa app, choose bank transfer and enter the IBAN.</li>
+          <li>Before confirming, verify the displayed recipient name is the charity you intend to support.</li>
+          <li>Send the exact PKR amount shown above. Keep your receipt; this website cannot verify the transfer.</li>
+        </ol>
       </div>
-      <p class="dialog-notice">This site is a design preview. No payment is taken, no funds are received, and no donor information is submitted. Payment processing requires a verified organisation, backend, and regulated provider credentials.</p>
-      <button type="button" class="button button-dark button-wide" id="close-preview">Close preview</button>
+      <p class="dialog-notice">This is a manual transfer instruction, not a connected payment gateway. The website does not initiate, receive, or confirm payments, and does not collect donor details. Never proceed if the recipient shown by your bank does not match the charity.</p>
+      <button type="button" class="button button-dark button-wide" id="close-preview">Done</button>
     </dialog>
     <div class="dialog-backdrop"></div>
   </body>
