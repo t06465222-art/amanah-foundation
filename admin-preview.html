@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#f8f6ef">
+    <title>Admin preview — Amanah</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      body { min-height: 100vh; }
+      .admin-wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 80px; }
+      .admin-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+      .admin-top a { color: var(--green); font-size: 12px; font-weight: 700; }
+      .admin-title { margin-bottom: 8px; font: 600 38px/1.1 var(--display); letter-spacing: -1.5px; }
+      .admin-lede { color: var(--muted); font-size: 13px; }
+      .admin-warning { margin: 24px 0; padding: 16px 18px; border-left: 3px solid #e29b64; background: #fbf1e4; color: #665c4d; font-size: 12px; line-height: 1.7; }
+      .admin-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+      .admin-metric, .admin-panel { border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+      .admin-metric { padding: 20px; }
+      .admin-metric span { color: #758076; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; }
+      .admin-metric strong { display: block; margin-top: 10px; color: #839087; font: 600 24px var(--display); }
+      .admin-panels { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+      .admin-panel { padding: 22px; }
+      .admin-panel h2 { margin: 0 0 7px; font: 600 17px var(--display); letter-spacing: -.3px; }
+      .admin-panel > p { color: var(--muted); font-size: 11px; }
+      .admin-empty { padding: 20px 0; border-top: 1px solid var(--line); color: #8a9289; font-size: 11px; }
+      .admin-panel label { display: block; margin: 16px 0 7px; color: #627067; font-size: 10px; font-weight: 700; }
+      .admin-panel input, .admin-panel select { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 3px; background: #f7f6f1; padding: 0 10px; color: #879087; font-size: 11px; }
+      .admin-panel button { width: 100%; margin-top: 15px; opacity: .55; cursor: not-allowed; }
+      .admin-footnote { margin-top: 24px; color: #858d84; font-size: 10px; line-height: 1.7; }
+      @media (max-width: 640px) {
+        .admin-wrap { padding: 30px 18px; }
+        .admin-title { font-size: 31px; }
+        .admin-metrics, .admin-panels { grid-template-columns: 1fr; }
+        .admin-metric { padding: 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="admin-wrap">
+      <header class="admin-top">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">a</span><span>amanah<span class="brand-period">.</span></span></a>
+        <a href="index.html">← Public website</a>
+      </header>
+      <p class="eyebrow">ADMIN CONSOLE · DESIGN PREVIEW</p>
+      <h1 class="admin-title">Funds &amp; oversight</h1>
+      <p class="admin-lede">A proposed place for authorised staff to review donations and disbursements.</p>
+      <div class="admin-warning"><strong>Not an authenticated admin area.</strong> This static screen has no sign-in, connected data, or transfer capability. Do not use it to manage real donations or publish it as a secure control panel.</div>
+      <section class="admin-metrics" aria-label="Fund overview placeholders">
+        <article class="admin-metric"><span>Verified available balance</span><strong>Not connected</strong></article>
+        <article class="admin-metric"><span>Pending reconciliation</span><strong>Not connected</strong></article>
+        <article class="admin-metric"><span>Disbursements this month</span><strong>Not connected</strong></article>
+      </section>
+      <section class="admin-panels">
+        <article class="admin-panel">
+          <h2>Donation ledger</h2>
+          <p>Transactions should appear only after server-side provider verification and reconciliation.</p>
+          <div class="admin-empty">No donation data is connected.</div>
+        </article>
+        <form class="admin-panel">
+          <h2>Request a disbursement</h2>
+          <p>Provider payout setup and multi-person approval are required before use.</p>
+          <label for="payout-destination">Verified destination</label>
+          <select id="payout-destination" disabled><option>Bank or wallet account — not configured</option></select>
+          <label for="payout-amount">Amount (PKR)</label>
+          <input id="payout-amount" type="number" placeholder="Unavailable in preview" disabled>
+          <button type="button" class="button button-dark" disabled>Transfers are not enabled</button>
+        </form>
+      </section>
+      <p class="admin-footnote">For real fund custody, use verified organisation-owned accounts, role-based access, maker-checker approvals, immutable audit records, transaction limits, and provider-confirmed payouts. A browser-only dashboard cannot safely authorise or execute transfers.</p>
+    </main>
+  </body>
+</html>
