@@ -29,4 +29,6 @@ The Ramadan feature is a campaign concept, not evidence that a Ramadan programme
 
 ## Publishing
 
-The static site can be hosted on any static-site host after the organisation has approved the content and donation destination. Publishing this site does **not** make payment processing, administrator access, or disbursements operational. A live payment gateway must not be announced until the backend, provider, security controls, and organisation accounts have been configured and tested.
+The Netlify build publishes only `index.html`, `styles.css`, and `app.js` from the generated `dist/` folder. It deliberately excludes `admin-preview.html` so the non-authenticated admin mockup is not exposed as a public admin page. Security response headers are configured in `netlify.toml`.
+
+To publish, connect this private repository to a Netlify site in an authorised Netlify account and deploy the default branch. The repository and build configuration alone cannot create or authorize the Netlify site. Publishing this static site does **not** make payment processing, administrator access, or disbursements operational. A live payment gateway must not be announced until the backend, provider, security controls, and organisation accounts have been configured and tested.
