@@ -83,6 +83,23 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 43px; }
 .section-heading h2, .how-heading h2 { margin: 0; font-size: 43px; line-height: 1.1; }
 .section-intro { width: 310px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.ramadan-feature { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; align-items: center; overflow: hidden; margin-bottom: 27px; padding: 27px 31px 43px; border: 1px solid #e6e2d5; border-radius: 6px; background: #f0eee3; }
+.ramadan-art { position: relative; min-height: 225px; overflow: hidden; border-radius: 4px; background: #354e40; }
+.ramadan-moon { position: absolute; top: 36px; left: 36%; width: 103px; height: 103px; border-radius: 50%; background: #f2d89c; }
+.ramadan-moon::after { position: absolute; top: -12px; left: 30px; width: 99px; height: 99px; border-radius: 50%; background: #354e40; content: ""; }
+.ramadan-star { position: absolute; color: #f5e9be; }
+.star-a { top: 28px; right: 24%; font-size: 19px; }.star-b { top: 102px; left: 21%; font-size: 13px; }
+.ramadan-lantern { position: absolute; right: 17%; bottom: 23px; color: #e8ab70; font: 55px var(--serif); }
+.ramadan-copy { padding: 6px 12px 0 0; }
+.ramadan-copy .eyebrow { margin-bottom: 9px; }
+.ramadan-copy h3 { margin: 0 0 9px; font: 600 23px/1.2 var(--display); letter-spacing: -.7px; }
+.ramadan-copy > p:not(.eyebrow) { max-width: 520px; margin-bottom: 14px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+.ramadan-meta { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.ramadan-meta > span { color: #859087; font-size: 9px; text-transform: uppercase; letter-spacing: .7px; }
+.ramadan-meta strong { color: var(--green); font: 700 13px var(--display); }
+.ramadan-meta small { color: #68756c; font: 400 10px var(--sans); }
+.ramadan-copy .button { min-height: 43px; }
+.ramadan-disclaimer { position: absolute; right: 31px; bottom: 10px; left: 31px; margin: 0; color: #878b7f; font-size: 9px; }
 .campaign-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
 .campaign-card { overflow: hidden; border: 1px solid #ebe8de; border-radius: 6px; background: var(--paper); }
 .campaign-visual { position: relative; height: 196px; overflow: hidden; }
@@ -132,6 +149,16 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
 .quote-mark { color: #e39b66; font: 34px var(--serif); line-height: 1; }
 .story-callout p { margin: 0; color: #54645a; font: italic 13px/1.7 var(--serif); }
 .story-disclaimer { margin: -17px 0 22px; color: #858d84; font-size: 9px !important; }
+.community-stories { padding-top: 85px; }
+.stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+.human-story { display: flex; min-height: 250px; flex-direction: column; align-items: flex-start; padding: 24px 21px 19px; border: 1px solid #ebe8de; border-radius: 5px; background: var(--paper); }
+.story-food { border-top: 3px solid #d99a66; }
+.story-learning { border-top: 3px solid #7e9a79; }
+.story-neighbours { border-top: 3px solid #8195a0; }
+.story-category { margin-bottom: 14px; color: #78906f; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.human-story h3 { margin: 0 0 10px; font: 600 17px var(--display); letter-spacing: -.35px; }
+.human-story p { margin: 0 0 19px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+.story-status { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); color: #878b7f; font-size: 8px; }
 .how-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 110px; align-items: center; }
 .how-heading h2 { margin-bottom: 18px; }
 .how-heading > p:last-child { max-width: 320px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
@@ -193,7 +220,10 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
   .hero-art { height: 370px; }.art-person { transform: scale(.82); transform-origin: bottom; }.art-person-one { left: 4%; }.art-person-two { left: 31%; }.art-person-three { right: -7%; }
   .principles { padding: 24px 26px; gap: 18px; }
   .section { padding: 82px 26px; }
+  .ramadan-feature { gap: 20px; padding-right: 22px; padding-left: 22px; }
+  .ramadan-disclaimer { right: 22px; left: 22px; }
   .campaign-grid { gap: 12px; }.campaign-content { padding: 20px 15px; }.campaign-content h3 { font-size: 16px; }.campaign-content > p { min-height: 75px; }
+  .stories-grid { gap: 12px; }.human-story { padding-right: 17px; padding-left: 17px; }
   .story-section { gap: 36px; padding: 65px 26px; }.story-art { min-height: 320px; }
   .how-section { gap: 45px; }
   .give-section { grid-template-columns: 1fr 390px; gap: 35px; padding: 72px 26px; }
@@ -223,9 +253,17 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
   .section-intro { width: auto; max-width: 390px; margin-top: 16px; }
   .campaign-grid { grid-template-columns: 1fr; gap: 16px; }
   .campaign-visual { height: 180px; }.campaign-content { padding: 20px; }.campaign-content h3 { font-size: 18px; }.campaign-content > p { min-height: 0; margin-bottom: 15px; }
+  .ramadan-feature { grid-template-columns: 1fr; gap: 18px; margin-bottom: 22px; padding: 16px 16px 48px; }
+  .ramadan-art { min-height: 175px; }
+  .ramadan-copy { padding: 0; }
+  .ramadan-copy h3 { font-size: 20px; }
+  .ramadan-disclaimer { right: 16px; left: 16px; font-size: 8px; line-height: 1.35; }
   .disclaimer { line-height: 1.6; }
   .story-section { grid-template-columns: 1fr; gap: 32px; padding: 55px 20px; }
   .story-art { min-height: 300px; }
+  .community-stories { padding-top: 65px; }
+  .stories-grid { grid-template-columns: 1fr; gap: 12px; }
+  .human-story { min-height: 205px; padding: 21px 19px 16px; }
   .story-copy h2, .give-copy h2 { font-size: 39px; }
   .how-section { grid-template-columns: 1fr; gap: 31px; }
   .give-section { grid-template-columns: 1fr; gap: 29px; padding: 58px 20px; }

@@ -25,6 +25,7 @@ The admin screen includes a non-functional preview of hosted gateway link and in
 - Confirmed programme budgets, consent for any beneficiary stories or images, and legal, tax, privacy, and fundraising disclosures for the relevant jurisdictions.
 
 Campaign descriptions and impact amounts currently shown are illustrative examples. Replace them with verified programme information and approved costs before publication.
+The Ramadan feature is a campaign concept, not evidence that a Ramadan programme is operating or funded. The story vignettes are fictional examples, not beneficiary accounts. Replace them only with consented, fact-checked stories and approved programme details.
 
 ## Publishing
 
