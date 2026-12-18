@@ -8,6 +8,7 @@
     <link rel="icon" href="data:,">
     <title>Amanah — Give with care</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="supabase-config.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -62,20 +63,21 @@
       <section class="section work-section" id="work">
         <div class="section-heading">
           <div><p class="eyebrow">Ways to show up</p><h2>Care that meets<br>the moment.</h2></div>
-          <p class="section-intro">Choose a cause close to your heart. Campaigns and impact amounts below are illustrative until Amanah publishes verified programme and financial details.</p>
+          <p class="section-intro" id="campaign-intro">Choose a cause close to your heart. Campaigns and impact amounts below are illustrative until Amanah publishes verified programme and financial details.</p>
         </div>
-        <article class="ramadan-feature">
+        <p class="site-data-status" id="site-data-status" role="status" aria-live="polite" hidden></p>
+        <article class="ramadan-feature" id="ramadan-feature">
           <div class="ramadan-art" aria-hidden="true"><span class="ramadan-moon"></span><span class="ramadan-star star-a">✳</span><span class="ramadan-star star-b">✳</span><span class="ramadan-lantern">✧</span></div>
           <div class="ramadan-copy">
             <p class="eyebrow">A season of sharing · Ramadan</p>
             <h3>Make room for one more at iftar.</h3>
             <p>Help make nourishing food and essential support more accessible to neighbours observing Ramadan. Give with dignity, and let families choose what they need most.</p>
             <div class="ramadan-meta"><span>Suggested gift</span><strong>PKR 2,500 <small>illustrative amount</small></strong></div>
-            <button class="button button-dark" type="button" data-cause="Ramadan food and essentials">Support the Ramadan campaign <span aria-hidden="true">↗</span></button>
+            <button class="button button-dark" type="button" data-cause="Ramadan food and essentials" data-amount="2500">Support the Ramadan campaign <span aria-hidden="true">↗</span></button>
           </div>
           <p class="ramadan-disclaimer">Campaign concept and suggested amount are illustrative. Confirm the programme, recipient, budget, and use of funds before fundraising.</p>
         </article>
-        <div class="campaign-grid">
+        <div class="campaign-grid" id="campaign-grid">
           <article class="campaign-card campaign-food">
             <div class="campaign-visual food-visual" aria-hidden="true"><span class="visual-sun"></span><span class="food-bag">✳</span><span class="food-leaf">⌁</span></div>
             <div class="campaign-content">
@@ -83,7 +85,7 @@
               <h3>A table with enough</h3>
               <p>Help neighbours access nourishing food and everyday essentials with dignity.</p>
               <div class="impact-line"><span>Illustrative impact</span><strong>PKR 2,500 <small>can help provide a food parcel</small></strong></div>
-              <button class="give-link" type="button" data-cause="Community food support">Support this cause <span aria-hidden="true">→</span></button>
+              <button class="give-link" type="button" data-cause="Community food support" data-amount="2500">Support this cause <span aria-hidden="true">→</span></button>
             </div>
           </article>
           <article class="campaign-card campaign-learning">
@@ -93,7 +95,7 @@
               <h3>Room to grow</h3>
               <p>Make welcoming, community-led learning spaces easier for children to reach.</p>
               <div class="impact-line"><span>Illustrative impact</span><strong>PKR 4,000 <small>can support learning materials</small></strong></div>
-              <button class="give-link" type="button" data-cause="Community learning">Support this cause <span aria-hidden="true">→</span></button>
+              <button class="give-link" type="button" data-cause="Community learning" data-amount="4000">Support this cause <span aria-hidden="true">→</span></button>
             </div>
           </article>
           <article class="campaign-card campaign-care">
@@ -103,11 +105,11 @@
               <h3>Care, within reach</h3>
               <p>Help connect families with practical wellbeing and community support.</p>
               <div class="impact-line"><span>Illustrative impact</span><strong>PKR 1,500 <small>can help with a care visit</small></strong></div>
-              <button class="give-link" type="button" data-cause="Community wellbeing">Support this cause <span aria-hidden="true">→</span></button>
+              <button class="give-link" type="button" data-cause="Community wellbeing" data-amount="1500">Support this cause <span aria-hidden="true">→</span></button>
             </div>
           </article>
         </div>
-        <p class="disclaimer">Illustrations are examples, not audited outcomes or active fundraising claims. Confirm programme details and costs before publishing these campaigns.</p>
+        <p class="disclaimer" id="campaign-disclaimer">Illustrations are examples, not audited outcomes or active fundraising claims. Confirm programme details and costs before publishing these campaigns.</p>
       </section>
 
       <section class="story-section" id="stories">
@@ -172,6 +174,7 @@
             <button type="button" class="amount-button" data-amount="5000">5,000</button>
             <label class="custom-amount-label">Custom <input id="custom-amount" type="number" min="100" step="50" inputmode="numeric" placeholder="PKR" aria-label="Custom amount in Pakistani rupees"></label>
           </div>
+          <p class="currency-note" id="currency-note" hidden>Campaign suggestions are listed in PKR. Enter your donation in the selected checkout currency; no conversion is applied.</p>
           <label class="cause-label" for="cause-select">Choose where to direct your gift</label>
           <select id="cause-select" name="cause">
             <option>Where the need is greatest</option>
@@ -180,7 +183,7 @@
             <option>Community wellbeing</option>
             <option>Ramadan food and essentials</option>
           </select>
-          <button type="submit" class="button button-dark button-wide">Continue to checkout <span aria-hidden="true">↗</span></button>
+          <button type="submit" class="button button-dark button-wide" disabled>Donations unavailable</button>
           <p class="secure-note"><span aria-hidden="true">⌑</span> Manual Easypaisa bank transfer · PKR only</p>
         </form>
       </section>
@@ -197,20 +200,11 @@
       <p class="eyebrow">CHECKOUT PREVIEW</p>
       <h2 id="dialog-title">Your intention matters.</h2>
       <p class="dialog-summary" id="dialog-summary"></p>
-      <div class="payment-preview">
-        <span>Manual Easypaisa bank transfer · PKR</span>
-        <div class="transfer-details">
-          <span class="transfer-label">Charity donation IBAN</span>
-          <strong id="transfer-iban">PK75TMFB0000000103772691</strong>
-          <button type="button" class="copy-iban" id="copy-iban">Copy IBAN</button>
-        </div>
-        <ol class="transfer-steps">
-          <li>In your banking or Easypaisa app, choose bank transfer and enter the IBAN.</li>
-          <li>Before confirming, verify the displayed recipient name is the charity you intend to support.</li>
-          <li>Send the exact PKR amount shown above. Keep your receipt; this website cannot verify the transfer.</li>
-        </ol>
+      <div class="payment-preview" id="public-payment-methods">
+        <span>Donation options unavailable</span>
+        <p class="payment-instructions">The charity has not configured an enabled payment option. Please check back later.</p>
       </div>
-      <p class="dialog-notice">This is a manual transfer instruction, not a connected payment gateway. The website does not initiate, receive, or confirm payments, and does not collect donor details. Never proceed if the recipient shown by your bank does not match the charity.</p>
+      <p class="dialog-notice">The website does not initiate, receive, or confirm payments, and does not collect donor details. Only use payment options enabled by the charity.</p>
       <button type="button" class="button button-dark button-wide" id="close-preview">Done</button>
     </dialog>
     <div class="dialog-backdrop"></div>

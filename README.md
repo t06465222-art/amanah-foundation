@@ -1,34 +1,40 @@
 # Amanah Foundation
 
-A Pakistan-focused charity website design preview, built as a responsive static site.
+A Pakistan-focused charity website and administrator dashboard. The frontend is static; Supabase Auth and Postgres provide administrator authentication, persistent campaign/payment settings, and database-enforced access policies.
 
-## Run locally
-
-Open `index.html` in a browser, or start a local server from this directory:
+## Local preview
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Open `http://localhost:8000`. The public website uses illustrative fallback campaign content until Supabase is configured. Donations stay disabled until a verified payment option is enabled in the admin dashboard. The admin screen is at `/admin.html`.
 
-## Payment status
+## Supabase setup (free tier)
 
-The checkout displays a charity donation IBAN supplied and authorised by the project owner. Donors can copy it and follow manual bank/Easypaisa transfer instructions. This is **not** an integrated payment gateway: the site cannot initiate or verify transfers, receive payment notifications, issue receipts, or reconcile donations. It does not collect donor details or hold funds. PKR is the only available donation currency; USD, GBP, and EUR are shown as unavailable until suitable providers and backend processing are configured.
+1. Create a Supabase project and open its SQL Editor.
+2. Run [`supabase/schema.sql`](supabase/schema.sql). It creates the campaign/payment tables, admin-role checks, row-level security policies, and unpublished starter campaigns. It also adds the verified charity transfer details as a **disabled** payment option.
+3. In Supabase Authentication settings, disable public sign-ups. Create/invite the charity administrator in the Supabase dashboard, then use the SQL Editor to assign the admin role to that exact account:
 
-The admin screen includes a non-functional preview of hosted gateway link and international currency setup for providers such as Stripe and PayPal. It cannot save links or settings and is not an access-controlled dashboard. No international gateway account has been connected. Do not enter credentials there or use it to manage funds. Before adding live payment processing or fund management, the operating organisation needs:
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+   where email = lower('ADMIN_EMAIL_HERE');
+   ```
 
-- A compliant backend, database, administrator authentication, role checks, audit logs, backups, and monitoring.
-- A payment provider account approved for the organisation and configured with its supported Pakistan payment methods and currencies. Merchant credentials and webhooks must be set as deployment secrets, never committed to this repository.
-- Server-side payment verification, idempotent callbacks, reconciliation, refund handling, and clear donor receipts.
-- A verified organisation-owned payout account, maker-checker approval for disbursements, and provider-supported bank or mobile-wallet transfer APIs. Do not expose a public form that can trigger unrestricted transfers.
-- Confirmed programme budgets, consent for any beneficiary stories or images, and legal, tax, privacy, and fundraising disclosures for the relevant jurisdictions.
+   Confirm that exactly one row was updated. Do not grant the role from client-side code or user-editable metadata. Configure MFA for administrators in Supabase Auth and use a unique, strong password.
+4. Copy the project's HTTPS URL and **publishable/anon key** from Supabase project settings into `supabase-config.js`. This key is intentionally public; RLS is the security boundary. **Never put a `service_role` or secret key in this file.**
+5. Deploy the private GitHub repository through an authorized Netlify account. Netlify runs the build in `netlify.toml`; only the site and secured admin sign-in assets are copied into `dist/`. `admin-preview.html` is excluded.
+6. Visit `/admin.html`, sign in, review the draft campaigns, and publish only verified campaign information. Review the seeded bank-transfer option, verify the displayed recipient/account ownership, and enable it only if it is correct. Add hosted payment URLs only from charity-owned, provider-approved accounts.
 
-Campaign descriptions and impact amounts currently shown are illustrative examples. Replace them with verified programme information and approved costs before publication.
-The Ramadan feature is a campaign concept, not evidence that a Ramadan programme is operating or funded. The story vignettes are fictional examples, not beneficiary accounts. Replace them only with consented, fact-checked stories and approved programme details.
+The admin page itself is publicly reachable as a sign-in screen; it does not contain a client-side password gate. Supabase Auth checks identities and Postgres RLS enforces admin-only writes. Public visitors can read only published campaigns and enabled payment options. Admin sessions are kept in page memory, not browser storage. Disabling/deleting an admin account or removing its `app_metadata.role` revokes dashboard access.
+
+## Donation and campaign limitations
+
+The schema seeds the charity donation IBAN supplied and authorized by the project owner as a **disabled** manual-transfer option. It appears on public checkout only after an administrator signs in and enables it. Enabling a bank-transfer option publishes its destination and instructions to every visitor. Manual transfers are not initiated, received, or verified by this site. A hosted checkout URL redirects donors to the provider, but this site does not validate provider callbacks, confirm payment, issue receipts, or reconcile funds. Configure an actual payment provider and server-side verification before advertising automatic payment collection. The dashboard stores hosted URLs, not gateway API secrets, and cannot execute payouts.
+
+The seeded campaigns are unpublished and illustrative. The Ramadan feature appears only when a published campaign has category `Ramadan`. Real beneficiary stories require informed consent and verified context; the current story vignettes are fictional examples, not beneficiary accounts. Check programme budgets, legal/fundraising requirements, and account ownership before publishing.
 
 ## Publishing
 
-The Netlify build publishes only `index.html`, `styles.css`, and `app.js` from the generated `dist/` folder. It deliberately excludes `admin-preview.html` so the non-authenticated admin mockup is not exposed as a public admin page. Security response headers are configured in `netlify.toml`.
-
-To publish, connect this private repository to a Netlify site in an authorised Netlify account and deploy the default branch. The repository and build configuration alone cannot create or authorize the Netlify site. Publishing this static site does **not** make payment processing, administrator access, or disbursements operational. A live payment gateway must not be announced until the backend, provider, security controls, and organisation accounts have been configured and tested.
+The Netlify build publishes the public site, `admin.html`, and its CSS/JavaScript/configuration. It excludes the obsolete unauthenticated admin mockup. Security response headers are configured in `netlify.toml`. A public deployment requires the project owner to connect and authorize the private repository in Netlify; pushing this repository cannot create that external deployment on its own.

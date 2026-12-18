@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#f8f6ef">
+    <meta name="description" content="Amanah administrator sign-in and campaign management.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="supabase-config.js" defer></script>
+    <script src="admin.js" defer></script>
+    <title>Admin sign-in — Amanah</title>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">a</span><span>amanah<span class="brand-period">.</span></span></a>
+        <a class="admin-back" href="index.html">View public website ↗</a>
+      </header>
+
+      <section class="admin-login" id="login-view" aria-labelledby="login-title">
+        <p class="eyebrow">RESTRICTED ACCESS</p>
+        <h1 id="login-title">Administrator sign-in</h1>
+        <p class="admin-lede">Only accounts explicitly granted the administrator role can manage campaigns and payment options.</p>
+        <form id="login-form">
+          <label for="admin-email">Administrator email</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required>
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-dark button-wide" type="submit">Sign in</button>
+        </form>
+        <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+        <p class="admin-security-note">Sign-up is disabled. Your login session stays in memory in this tab and ends when you sign out or close the page.</p>
+      </section>
+
+      <section class="admin-dashboard" id="dashboard-view" hidden aria-labelledby="dashboard-title">
+        <div class="dashboard-title-row">
+          <div><p class="eyebrow">AMANAH ADMINISTRATION</p><h1 id="dashboard-title">Campaigns &amp; payment setup</h1></div>
+          <button class="button button-outline" id="sign-out" type="button">Sign out</button>
+        </div>
+        <p class="admin-warning"><strong>Payment settings are public when enabled.</strong> Hosted links and bank destinations entered here will appear on the donation page. Use charity-owned, verified accounts only. This dashboard does not process or confirm payments.</p>
+        <p class="admin-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+        <section class="admin-panel" aria-labelledby="campaigns-heading">
+          <div class="panel-heading"><div><h2 id="campaigns-heading">Campaigns</h2><p>Create drafts, publish reviewed campaigns, or unpublish them.</p></div><button class="button button-outline" id="new-campaign" type="button">New campaign</button></div>
+          <div id="campaign-list" class="admin-list" aria-live="polite"></div>
+          <form id="campaign-form" class="admin-form" hidden>
+            <h3 id="campaign-form-title">New campaign</h3>
+            <input id="campaign-id" type="hidden">
+            <label for="campaign-slug">URL slug</label><input id="campaign-slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80">
+            <label for="campaign-title">Title</label><input id="campaign-title" required minlength="3" maxlength="100">
+            <label for="campaign-category">Category</label><input id="campaign-category" required minlength="2" maxlength="40">
+            <label for="campaign-summary">Description</label><textarea id="campaign-summary" required minlength="10" maxlength="500" rows="3"></textarea>
+            <label for="campaign-amount">Suggested amount (PKR; 0 if no suggestion)</label><input id="campaign-amount" type="number" min="0" step="50" value="0" required>
+            <label for="campaign-impact">Impact note</label><input id="campaign-impact" maxlength="120" value="Suggested contribution" required>
+            <label class="checkbox-label"><input id="campaign-published" type="checkbox"> Publish on public website</label>
+            <div class="form-actions"><button class="button button-dark" type="submit">Save campaign</button><button class="button button-outline" type="button" data-cancel="campaign">Cancel</button></div>
+          </form>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="payments-heading">
+          <div class="panel-heading"><div><h2 id="payments-heading">Payment options</h2><p>Manage manual bank transfer details or approved hosted checkout links.</p></div><button class="button button-outline" id="new-payment" type="button">Add payment option</button></div>
+          <div id="payment-list" class="admin-list" aria-live="polite"></div>
+          <form id="payment-form" class="admin-form" hidden>
+            <h3 id="payment-form-title">Add payment option</h3>
+            <input id="payment-id" type="hidden">
+            <label for="payment-name">Display name</label><input id="payment-name" required minlength="2" maxlength="80" placeholder="e.g. Easypaisa bank transfer">
+            <label for="payment-kind">Payment type</label>
+            <select id="payment-kind"><option value="bank_transfer">Manual bank / wallet transfer</option><option value="hosted_link">Provider-hosted checkout link</option></select>
+            <label for="payment-currency">Currency (ISO code)</label><input id="payment-currency" required pattern="[A-Za-z]{3}" maxlength="3" value="PKR" placeholder="PKR, USD, GBP">
+            <div id="bank-fields">
+              <label for="payment-destination">Charity-owned IBAN / account</label><input id="payment-destination" maxlength="160" placeholder="Publicly visible when enabled">
+              <label for="payment-instructions">Transfer instructions</label><textarea id="payment-instructions" maxlength="500" rows="3"></textarea>
+            </div>
+            <div id="hosted-fields" hidden>
+              <label for="payment-url">HTTPS hosted checkout URL</label><input id="payment-url" type="url" placeholder="https://provider.example/checkout/...">
+              <p class="field-help">Use a link created in the charity’s provider account. Never enter secret API keys or raw card details.</p>
+            </div>
+            <label class="checkbox-label"><input id="payment-enabled" type="checkbox"> Show this option on public checkout</label>
+            <div class="form-actions"><button class="button button-dark" type="submit">Save payment option</button><button class="button button-outline" type="button" data-cancel="payment">Cancel</button></div>
+          </form>
+        </section>
+        <p class="admin-security-note">Changes are protected by database row-level security. The Supabase service-role key must never be placed in this website. Enable MFA for administrator accounts in Supabase before production use.</p>
+      </section>
+    </main>
+  </body>
+</html>

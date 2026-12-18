@@ -129,6 +129,18 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
 .give-link { display: flex; width: 100%; justify-content: space-between; margin-top: 17px; border: 0; background: none; padding: 0; color: var(--green); font-size: 11px; font-weight: 700; }
 .give-link span { color: var(--orange); font-size: 16px; }
 .disclaimer { margin: 17px 0 0; color: #878b7f; font-size: 10px; }
+.managed-visual { display: grid; place-items: center; color: #fff5d5; font: 58px var(--serif); }
+.managed-essentials { background: linear-gradient(140deg, #d6bd91, #71856a); }
+.managed-learning { background: linear-gradient(140deg, #cbd9cc, #687e69); }
+.managed-wellbeing { background: linear-gradient(140deg, #edd7c4, #a76b55); }
+.managed-ramadan { background: linear-gradient(140deg, #354e40, #819577); }
+.site-data-status { margin: 0 0 18px; padding: 11px 14px; border-left: 2px solid #df9865; background: #fbf3e8; color: #6f685c; font-size: 10px; line-height: 1.6; }
+.public-payment-method { display: grid; gap: 9px; margin-top: 11px; color: var(--ink); font-size: 11px; }
+.public-payment-method > strong { font: 600 12px var(--display); }
+.payment-destination { overflow-wrap: anywhere; color: var(--green); font: 700 13px var(--display); }
+.payment-instructions { margin: 0; color: #68756c; font-size: 10px; line-height: 1.65; }
+.hosted-payment-link { justify-self: start; min-height: 40px; }
+.donation-card button:disabled { cursor: not-allowed; opacity: .58; }
 .story-section { display: grid; grid-template-columns: 1fr 1fr; gap: 85px; align-items: center; padding: 84px max(42px, calc((100% - 1156px)/2)); background: #e9ede2; }
 .story-art { position: relative; min-height: 375px; overflow: hidden; border-radius: 5px; background: #cad7c6; }
 .story-sun { position: absolute; top: 31px; right: 42px; width: 75px; height: 75px; border-radius: 50%; background: #f0c179; }
@@ -186,6 +198,7 @@ h1 span, .story-copy h2 span, .give-copy h2 span { color: var(--green); font-fam
 .custom-amount-label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 8px; }
 .custom-amount-label input { width: 70px; border: 0; outline: 0; color: var(--green); text-align: center; font-size: 11px; }
 .custom-amount-label input::placeholder { color: #879188; }
+.currency-note { margin: -12px 0 17px; color: #8a6850; font-size: 9px; line-height: 1.5; }
 .cause-label { display: block; margin: 0 0 8px; color: #68756c; font-size: 10px; font-weight: 600; }
 .donation-card select { width: 100%; height: 43px; margin-bottom: 14px; border: 1px solid #e4e5db; border-radius: 4px; background: #fff; padding: 0 11px; color: #56645a; font-size: 11px; }
 .button-wide { width: 100%; }

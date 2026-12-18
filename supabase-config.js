@@ -1,0 +1,2 @@
+window.AMANAH_SUPABASE_URL = "";
+window.AMANAH_SUPABASE_ANON_KEY = "";

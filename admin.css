@@ -1,0 +1,50 @@
+.admin-shell { max-width: 1050px; min-height: 100vh; margin: auto; padding: 34px 28px 80px; }
+.admin-header, .dashboard-title-row, .panel-heading, .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-header { margin-bottom: 58px; }
+.admin-back { color: var(--green); font-size: 11px; font-weight: 700; }
+.admin-login { width: min(100%, 440px); margin: 0 auto; padding: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.admin-login h1, .admin-dashboard h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.15; letter-spacing: -1.5px; }
+.admin-lede, .panel-heading p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.admin-login form, .admin-form { display: grid; gap: 9px; }
+.admin-login label, .admin-form > label:not(.checkbox-label) { margin-top: 8px; color: #536159; font-size: 10px; font-weight: 700; }
+.admin-login input, .admin-form input:not([type="checkbox"]), .admin-form textarea, .admin-form select { width: 100%; min-height: 42px; border: 1px solid #dfe2d8; border-radius: 4px; background: #fff; padding: 10px 11px; color: var(--ink); font-size: 12px; }
+.admin-form textarea { resize: vertical; }
+.admin-login form .button { margin-top: 13px; }
+.admin-message { min-height: 20px; margin: 12px 0 0; color: var(--green); font-size: 11px; }
+.admin-message[data-error="true"] { color: #a23d32; }
+.admin-security-note { margin: 18px 0 0; color: #79847a; font-size: 10px; line-height: 1.7; }
+.admin-warning { margin: 20px 0; padding: 14px 16px; border-left: 3px solid #e29b64; background: #fbf1e4; color: #665c4d; font-size: 11px; line-height: 1.7; }
+.admin-panel { margin-top: 18px; padding: 22px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+.panel-heading { margin-bottom: 14px; }
+.panel-heading h2 { margin: 0 0 4px; font: 600 18px var(--display); }
+.panel-heading p { margin: 0; font-size: 10px; }
+.button-outline { min-height: 38px; border: 1px solid #dbe0d5; background: transparent; color: var(--green); }
+.admin-list { display: grid; gap: 9px; }
+.admin-record { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 14px; border: 1px solid #ecebe3; border-radius: 4px; }
+.record-copy { min-width: 0; }
+.record-copy strong, .record-copy span { display: block; overflow-wrap: anywhere; }
+.record-copy strong { font: 600 12px var(--display); }
+.record-copy span { margin-top: 4px; color: #7b857b; font-size: 10px; }
+.record-actions { display: flex; flex: 0 0 auto; gap: 7px; }
+.record-actions button { min-height: 32px; border: 1px solid #dbe0d5; border-radius: 3px; background: #fff; padding: 0 9px; color: var(--green); font-size: 9px; font-weight: 700; }
+.record-actions .delete-record { color: #a23d32; }
+.admin-empty { padding: 16px 0; color: #7b857b; font-size: 11px; }
+.admin-form { margin-top: 18px; padding: 18px; border-radius: 4px; background: #f7f6f1; }
+.admin-form h3 { margin: 0 0 4px; font: 600 15px var(--display); }
+.checkbox-label { display: flex; align-items: center; gap: 9px; margin: 9px 0; color: #536159; font-size: 11px; font-weight: 600; }
+.checkbox-label input { accent-color: var(--green); }
+.form-actions { justify-content: flex-start; margin-top: 7px; }
+.field-help { margin: -2px 0 5px; color: #7b857b; font-size: 10px; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .admin-shell { padding: 24px 17px 55px; }
+  .admin-header { margin-bottom: 34px; }
+  .admin-login { padding: 24px 19px; }
+  .admin-login h1, .admin-dashboard h1 { font-size: 28px; }
+  .dashboard-title-row, .panel-heading { align-items: flex-start; }
+  .dashboard-title-row { flex-direction: column; }
+  .panel-heading { flex-direction: column; }
+  .admin-panel { padding: 17px 13px; }
+  .admin-record { align-items: flex-start; flex-direction: column; }
+  .record-actions { flex-wrap: wrap; }
+}
