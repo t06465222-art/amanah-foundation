@@ -24,7 +24,7 @@ Open `http://localhost:8000`. The public website uses illustrative fallback camp
 
    Confirm that exactly one row was updated. Do not grant the role from client-side code or user-editable metadata. Configure MFA for administrators in Supabase Auth and use a unique, strong password.
 4. Copy the project's HTTPS URL and **publishable/anon key** from Supabase project settings into `supabase-config.js`. This key is intentionally public; RLS is the security boundary. **Never put a `service_role` or secret key in this file.**
-5. Deploy the private GitHub repository through an authorized Netlify account. Netlify runs the build in `netlify.toml`; only the site and secured admin sign-in assets are copied into `dist/`. `admin-preview.html` is excluded.
+5. Create a Netlify site, then add `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` as GitHub Actions repository secrets. The workflow in `.github/workflows/deploy.yml` builds and deploys to production on every push to `main`, using the build and security-header settings in `netlify.toml`. Only the site and secured admin sign-in assets are copied into `dist/`; `admin-preview.html` is excluded. Do not also enable Netlify Git-based deployments, or pushes may deploy twice.
 6. Visit `/admin.html`, sign in, review the draft campaigns, and publish only verified campaign information. Review the seeded bank-transfer option, verify the displayed recipient/account ownership, and enable it only if it is correct. Add hosted payment URLs only from charity-owned, provider-approved accounts.
 
 The admin page itself is publicly reachable as a sign-in screen; it does not contain a client-side password gate. Supabase Auth checks identities and Postgres RLS enforces admin-only writes. Public visitors can read only published campaigns and enabled payment options. Admin sessions are kept in page memory, not browser storage. Disabling/deleting an admin account or removing its `app_metadata.role` revokes dashboard access.
@@ -37,4 +37,4 @@ The seeded campaigns are unpublished and illustrative. The Ramadan feature appea
 
 ## Publishing
 
-The Netlify build publishes the public site, `admin.html`, and its CSS/JavaScript/configuration. It excludes the obsolete unauthenticated admin mockup. Security response headers are configured in `netlify.toml`. A public deployment requires the project owner to connect and authorize the private repository in Netlify; pushing this repository cannot create that external deployment on its own.
+The GitHub Actions workflow deploys the public site, `admin.html`, and its CSS/JavaScript/configuration to Netlify on pushes to `main`. It excludes the obsolete unauthenticated admin mockup. Security response headers are configured in `netlify.toml`. Deployment requires an owner-created Netlify site and the two repository secrets above; GitHub Actions and Netlify free plans have usage limits, so check their current quotas.
